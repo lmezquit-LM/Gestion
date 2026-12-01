@@ -99,6 +99,15 @@ h2{font-size:18px;color:var(--blue);margin:0;white-space:nowrap}
 .leadItem.founder i{color:var(--gold)}
 .leadItem.founder{width:62px}
 .leadItem.founder span{font-size:8.5px}
+</style><style id="seiip-board-cards">
+.seiip-board{margin-top:24px}
+.seiip-board h3{font-size:15px;color:var(--blue);margin:0 0 12px}
+.seiip-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.seiip-card{background:#f4f7f8;border:1px solid #e0e8eb;border-top:3px solid var(--gold);border-radius:10px;padding:12px 9px;min-width:0}
+.seiip-card small{display:block;color:#596c75;font-size:11px;margin-bottom:8px}
+.seiip-card strong{display:block;color:var(--blue);font-size:14px;line-height:1.3;overflow-wrap:normal}
+.seiip-card span{display:block;color:#596c75;font-size:12px;margin-top:8px}
+@media(max-width:420px){.seiip-cards{gap:6px}.seiip-card{padding:10px 6px}.seiip-card strong{font-size:12px}}
 </style></head>
 <body>
 <main class="page">
@@ -228,6 +237,8 @@ function openLead(i){
     (x.image ? '<img class="dPhoto" style="'+(x.year==='2013'?'max-width:400px;display:block;margin-left:auto;margin-right:auto':'')+'" src="'+x.image+'" alt="'+esc(x.imageAlt || (x.poster?'Cartel de los cursos de verano UJI 2014':'Fotografía del evento'))+'">' : '')+
     (x.poster ? '<p><a href="assets/curso-verano-2014.jpg" target="_blank" rel="noopener noreferrer">Abrir cartel a tamaño completo ↗</a></p>' : '')+
     (x.caption ? '<p class="dMeta">'+esc(x.caption)+'</p>' : '')+
+    (x.kind === 'founder' ? '<section class="seiip-board" aria-label="Junta directiva fundacional"><h3>Junta directiva fundacional</h3><div class="seiip-cards"><div class="seiip-card"><small>Presidencia</small><strong>Beatriz Molinuevo</strong><span>UAB</span></div><div class="seiip-card"><small>Secretaría</small><strong>Roser Poy</strong><span>UJI</span></div><div class="seiip-card"><small>Tesorería</small><strong>Anastasiya Ivanova</strong><span>UOC</span></div></div></section>' : '')+
+
     (x.video && !x.openingImage ? '<p><a style="color:var(--blue,#123c50);font-weight:700" href="'+esc(x.video)+'" target="_blank" rel="noopener noreferrer">Ver el vídeo de la inauguración ↗</a></p>' : '');
   openDrawer();
 }
